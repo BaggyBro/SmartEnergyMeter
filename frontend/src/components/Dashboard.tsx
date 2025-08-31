@@ -48,8 +48,11 @@ export default function Dashboard(props: DashboardProps) {
   }, []);
 
   // Backend metrics state
-  const [backendMetrics, setBackendMetrics] = useState({ voltage_avg: null, current_avg: null });
-
+  const [backendMetrics, setBackendMetrics] = useState<{
+  voltage_avg: number | null;
+  current_avg: number | null;
+  active_power_sum?: number | null;
+}>({ voltage_avg: null, current_avg: null, active_power_sum: null });
   // Fetch averages (voltage & current)
   useEffect(() => {
     const fetchMetrics = async () => {
